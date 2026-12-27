@@ -72,14 +72,21 @@ export default function Planner({ ref }: { ref: Ref<PlannerHandle> }) {
     .join("\r\n");
   function send(e: FormEvent) {
     e.preventDefault();
-    setStatus(
-      "If your email app didn’t open, copy the brief and send it to the address above.",
+    const params = new URLSearchParams({
+      view: "cm",
+      fs: "1",
+      to: "kilatis.business@gmail.com",
+      su: subject,
+      body,
+    });
+    window.open(
+      "https://mail.google.com/mail/?" + params.toString(),
+      "_blank",
+      "noopener,noreferrer",
     );
-    location.href =
-      "mailto:kilatis.business@gmail.com?subject=" +
-      encodeURIComponent(subject) +
-      "&body=" +
-      encodeURIComponent(body);
+    setStatus(
+      "If Gmail didn’t open, copy the brief and email it to the address above.",
+    );
   }
   async function copy() {
     try {
@@ -166,8 +173,16 @@ export default function Planner({ ref }: { ref: Ref<PlannerHandle> }) {
           ))}
       </div>
       <p id="direct" hidden={stage === 2}>
-        Prefer to talk it through?{" "}
-        <a href="mailto:kilatis.business@gmail.com">Email Kilatis</a>
+        Email{" "}
+        <span style={{ userSelect: "all" }}>kilatis.business@gmail.com</span>
+        {" · "}
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=kilatis.business@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Gmail
+        </a>
       </p>
       <form id="request" hidden={stage !== 2} onSubmit={send}>
         <div id="plan">
@@ -199,15 +214,12 @@ export default function Planner({ ref }: { ref: Ref<PlannerHandle> }) {
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M2 5H22V19H2ZM2 6l10 8L22 6" />
           </svg>{" "}
-          Request a quote by email
+          Open quote in Gmail
         </button>
         <div className="fallback">
-          Review and send in your email app. We’ll confirm scope, cost and
-          timing before you commit.
+          Review and send in Gmail, or copy the brief and email it to
           <br />
-          <a href="mailto:kilatis.business@gmail.com">
-            kilatis.business@gmail.com
-          </a>
+          <span style={{ userSelect: "all" }}>kilatis.business@gmail.com</span>
           <br />
           <button id="copy" onClick={copy} type="button">
             Copy brief

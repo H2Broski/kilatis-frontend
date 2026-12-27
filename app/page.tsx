@@ -225,9 +225,7 @@ export default function Home() {
         <a className="logo" href="#top">
           <img alt="Kilatis" src="/logo.png" />
         </a>
-        <a href="mailto:kilatis.business@gmail.com">
-          kilatis.business@gmail.com
-        </a>
+        <span style={{ userSelect: "all" }}>kilatis.business@gmail.com</span>
         <a
           href="https://www.facebook.com/share/1A8M3kRZCc/"
           target="_blank"
